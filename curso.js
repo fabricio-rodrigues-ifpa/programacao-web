@@ -12,7 +12,7 @@
     <tbody>${rows.slice(1).map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const refs = (ids) => '<ul>' + ids.map((id) => C.referencias.find((r) => r.id === id)).filter(Boolean)
     .map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)} ↗</a></li>`).join('') + '</ul>';
-  const resources = (a) => a.pesquisa ? `<div class="detail-actions"><a class="button primary" href="${esc(a.pesquisa.pdf)}">Enunciado e ficha em PDF ↗</a></div>` : a.oficina && window.WEBLAB_OFICINA ? window.WEBLAB_OFICINA.resources(a) : `<div class="detail-actions">
+  const resources = (a) => a.pesquisa ? `<div class="detail-actions"><a class="button primary" href="${esc(a.pesquisa.pdf)}">Enunciado em PDF ↗</a></div>` : a.oficina && window.WEBLAB_OFICINA ? window.WEBLAB_OFICINA.resources(a) : `<div class="detail-actions">
     <a class="button primary" href="${esc(a.projetoZIP)}" download>${a.numero === '02' ? 'Baixar projeto-base · 3 arquivos ↓' : a.numero < '08' ? 'Baixar base de apoio · 3 arquivos ↓' : 'Baixar projeto da atividade · 3 arquivos ↓'}</a>
     <a class="button secondary" href="slides.html?id=${esc(a.id)}">Apresentar slides ↗</a>
     <a class="button secondary" href="${esc(a.slidePDF)}">Slides em PDF ↗</a>
@@ -23,19 +23,16 @@
   const lista = (itens, tag = 'ul') => `<${tag}>${itens.map((x) => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
   const paginaEscrita = (a) => {
     const p = a.pesquisa, i = C.aulas.indexOf(a), prev = C.aulas[i - 1], next = C.aulas[i + 1];
-    const corpo = p ? `<section id="entrega"><h2>O que entregar</h2>${lista(p.entrega)}<div class="soft-box"><h3>Pode usar IA para pesquisar</h3><p>${esc(p.ia)}</p></div></section>
-      <section id="ficha"><h2>${esc(p.ficha.titulo)}</h2><p>${esc(p.ficha.texto)}</p>${table([['Para cada tema, anote', 'O que escrever'], ...p.ficha.campos])}<h3>Temas</h3>${lista(p.ficha.temas, 'ol')}</section>
-      <section id="texto"><h2>${esc(p.texto.titulo)}</h2><p>${esc(p.texto.intro)}</p>${lista(p.texto.partes, 'ol')}<div class="soft-box"><h3>${esc(p.texto.ia.titulo)}</h3><p>${esc(p.texto.ia.texto)}</p></div><p>${esc(p.texto.regra)}</p></section>
-      <section id="horarios"><h2>Organização dos 4 horários</h2>${table([['Horário', 'Atividade'], ...p.horarios])}</section>
+    const corpo = p ? `<section id="trabalho"><h2>O trabalho</h2><p>${esc(p.enunciado)}</p>${lista(p.perguntas, 'ol')}<p>${esc(p.final)}</p><div class="soft-box"><h3>Pode usar IA para pesquisar</h3><p>${esc(p.ia)}</p></div></section>
       <section id="nota"><h2>Nota (10 pontos)</h2>${table([['Critério', 'Pontos'], ...p.nota])}</section>
       <section id="fontes"><h2>Fontes para começar</h2><ul>${p.fontes.map((f) => `<li>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo)} ↗</a>` : esc(f.titulo)}</li>`).join('')}</ul><p>${esc(p.fontesNota)}</p></section>`
       : `<section id="finalizacao"><h2>Como será o encontro</h2>${lista(a.encerramento.itens)}</section>`;
     $('#course-lesson').innerHTML = `<header class="detail-hero"><p class="eyebrow">AULA ${esc(a.numero)} / ${esc(a.dataCurta)}/2026 / ${esc(a.eixo)}</p>
       <h1>${esc(a.titulo)}</h1><p class="lead">${esc(a.subtitulo)}</p>${p ? `<p>${esc(p.formato)}</p>` : ''}
-      <div class="detail-actions"><a class="button secondary" href="index.html#encontros">← Voltar às aulas</a>${p ? `<a class="button primary" href="${esc(p.pdf)}">Enunciado e ficha em PDF ↗</a>` : ''}</div></header>
+      <div class="detail-actions"><a class="button secondary" href="index.html#encontros">← Voltar às aulas</a>${p ? `<a class="button primary" href="${esc(p.pdf)}">Enunciado em PDF ↗</a>` : ''}</div></header>
       <div class="detail-layout"><article class="lesson-content">${corpo}
       <nav class="return-nav"><a class="button secondary" href="index.html#encontros">← Voltar às aulas</a>${prev ? `<a class="button secondary" href="${url(prev.id)}">← Anterior · ${esc(prev.dataCurta)}</a>` : ''}${next ? `<a class="button primary" href="${url(next.id)}">Próximo encontro · ${esc(next.dataCurta)} →</a>` : ''}</nav></article>
-      <aside class="detail-aside"><p class="eyebrow">AULA ${esc(a.numero)} / ${esc(a.dataCurta)}</p>${p ? `${resources(a)}<nav class="lesson-nav"><a href="#entrega">Entrega</a><a href="#ficha">Ficha de pesquisa</a><a href="#texto">Texto</a><a href="#horarios">Horários</a><a href="#nota">Nota</a><a href="#fontes">Fontes</a></nav>` : ''}<p>${agenda}</p></aside></div>`;
+      <aside class="detail-aside"><p class="eyebrow">AULA ${esc(a.numero)} / ${esc(a.dataCurta)}</p>${p ? `${resources(a)}<nav class="lesson-nav"><a href="#trabalho">O trabalho</a><a href="#nota">Nota</a><a href="#fontes">Fontes</a></nav>` : ''}<p>${agenda}</p></aside></div>`;
   };
   if ($('#course-lessons')) $('#course-lessons').innerHTML = C.aulas.map((a) => `<a class="course-row" href="${url(a.id)}">
     <span class="lesson-date"><strong>${esc(a.dataCurta)}</strong><small>SEXTA-FEIRA</small></span>

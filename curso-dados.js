@@ -3720,152 +3720,71 @@ window.WEBLAB_CURSO = {
       "numero": "07",
       "eixo": "Pesquisa",
       "titulo": "Trabalho de pesquisa: mercado de trabalho em TI e IA",
-      "subtitulo": "Cenário atual e projeções da área, o curso que você pretende fazer e a sua opinião, escritos à mão e entregues na própria aula.",
+      "subtitulo": "Pesquise sobre o mercado de trabalho em TI e a IA e escreva, à mão, um texto com a sua opinião.",
       "pesquisa": {
-        "formato": "Individual · 4 horários de 50 minutos · Sem apresentação · Entrega na própria aula",
+        "formato": "Individual · Escrito à mão · Sem apresentação · Entrega no fim da aula",
         "pdf": "materiais/Trabalho-de-Pesquisa-04dez.pdf",
-        "entrega": [
-          "A ficha de pesquisa preenchida à mão, com as fontes de cada tema.",
-          "O texto de síntese escrito à mão, de 30 a 40 linhas, mais o parágrafo sobre o uso da IA.",
-          "Nome e turma em todas as folhas. A ficha vai junto com o texto, ao final do 4º horário."
+        "enunciado": "Escreva um texto de 30 a 40 linhas respondendo às 5 perguntas abaixo, com as suas palavras e com dados da sua pesquisa.",
+        "perguntas": [
+          "Como está o mercado de trabalho em TI no Brasil hoje? Fale das áreas em alta, dos salários e das formas de contratação (CLT, PJ, remoto).",
+          "Como a IA já está mudando o trabalho em TI?",
+          "O que se espera para os próximos anos? Quais habilidades o mercado vai pedir?",
+          "Qual curso você pretende fazer? Como está o mercado de trabalho dessa profissão hoje e o que se espera para o futuro? Se ainda não decidiu, escolha o que mais considera.",
+          "Na sua opinião, o que tudo isso significa para quem está terminando o curso técnico agora? Justifique."
         ],
-        "ia": "Vale pesquisar com IA, sites, relatórios e notícias. A nota avalia a sua síntese, e não a busca. Anote qual IA usou e a pergunta que fez, e confira pelo menos um dado de cada tema em outra fonte: a IA pode trazer números antigos ou errados, e descobrir isso também faz parte do trabalho.",
-        "ficha": {
-          "titulo": "Parte 1 · Ficha de pesquisa (1º e 2º horários)",
-          "texto": "Pesquise cada tema e anote em tópicos curtos, com as suas palavras. Não copie parágrafos: na hora do texto, você vai consultar só a ficha. Sem a ficha impressa, use uma folha com os mesmos campos.",
-          "campos": [
-            [
-              "Cenário atual",
-              "O que acontece hoje, com pelo menos 1 dado (número, porcentagem ou valor)."
-            ],
-            [
-              "Projeção",
-              "O que se espera para os próximos anos."
-            ],
-            [
-              "Fonte e data",
-              "Site ou relatório e o ano. Se veio da IA, qual IA e qual pergunta você fez."
-            ],
-            [
-              "Conferência",
-              "Um dado do tema conferido em outra fonte: qual fonte e se o dado se confirmou."
-            ]
-          ],
-          "temas": [
-            "Falta ou sobra profissional de TI no Brasil?",
-            "Quais áreas estão em alta e quais estão em baixa: desenvolvimento, dados, segurança, nuvem, IA?",
-            "Salários e formas de trabalho: CLT, PJ, trabalho remoto e empresas estrangeiras.",
-            "A IA no trabalho de TI: como já é usada e o que muda nas vagas.",
-            "Habilidades que o mercado pede hoje e deve pedir no futuro.",
-            "Riscos e regras da IA: golpes, dados pessoais e regulamentação (PL 2338/2023).",
-            "O curso que você pretende fazer: qual é, como está o mercado de trabalho dele hoje e o que se espera para os próximos anos. A IA e a tecnologia devem mudar essa profissão? Se ainda não decidiu, escolha o curso que mais considera."
-          ]
-        },
-        "texto": {
-          "titulo": "Parte 2 · Texto de síntese (3º e 4º horários)",
-          "intro": "Escreva à mão, consultando só a ficha, de 30 a 40 linhas, em 5 partes:",
-          "partes": [
-            "O mercado de TI hoje: como está, com pelo menos 2 dados da ficha.",
-            "A IA no trabalho: como a IA está mudando o trabalho na área.",
-            "As projeções: o que se espera para os próximos anos e se as fontes concordam entre si.",
-            "O curso que pretendo fazer: como está o mercado dele hoje e no futuro, com pelo menos 1 dado da ficha, e se o que encontrei confirma ou muda a minha escolha.",
-            "Minha opinião: o que achei convincente, do que duvido e o que isso significa para quem está entrando no mercado de trabalho agora."
-          ],
-          "ia": {
-            "titulo": "Para fechar: como usei a IA na pesquisa",
-            "texto": "Um parágrafo curto, de cerca de 5 linhas: o que você perguntou, o que conferiu e se a IA errou em algo."
-          },
-          "regra": "Durante o texto, a consulta é só à ficha. Por isso, anote bem na Parte 1."
-        },
-        "horarios": [
-          [
-            "1º horário",
-            "Ficha: temas 1 a 4."
-          ],
-          [
-            "2º horário",
-            "Ficha: temas 5 a 7 e conferência dos dados."
-          ],
-          [
-            "3º horário",
-            "Texto: partes 1 a 3, consultando só a ficha."
-          ],
-          [
-            "4º horário",
-            "Texto: partes 4 e 5, parágrafo sobre a IA, revisão e entrega da ficha com o texto."
-          ]
-        ],
+        "final": "No fim do texto, liste as fontes que usou e conte, em 2 ou 3 linhas, como usou a IA. Entregue com nome e turma.",
+        "ia": "Vale pesquisar com IA e sites, mas confira os dados em outra fonte, porque a IA pode errar. A nota avalia o que você escreveu, e não a busca.",
         "nota": [
           [
-            "Ficha completa, com fontes e conferência",
+            "Perguntas 1 a 3: mercado, IA e futuro, com dados",
+            "4"
+          ],
+          [
+            "Pergunta 4: o curso que você pretende fazer",
+            "2"
+          ],
+          [
+            "Pergunta 5: opinião justificada",
+            "2"
+          ],
+          [
+            "Texto com as suas palavras, claro e organizado",
             "1"
           ],
           [
-            "Mercado de TI e IA (partes 1 e 2), com dados e nas suas palavras",
-            "2"
-          ],
-          [
-            "Projeções e comparação entre as fontes (parte 3)",
-            "2"
-          ],
-          [
-            "O curso que pretendo fazer: mercado hoje e no futuro, com dados (parte 4)",
-            "2"
-          ],
-          [
-            "Opinião justificada (parte 5)",
-            "2"
-          ],
-          [
-            "Como usei a IA na pesquisa",
+            "Fontes e uso da IA no fim do texto",
             "1"
           ]
         ],
         "fontes": [
           {
-            "titulo": "Brasscom: estudos sobre o mercado de TI no Brasil",
-            "curto": "Brasscom",
+            "titulo": "Brasscom: mercado de TI no Brasil",
             "url": "https://brasscom.org.br/"
           },
           {
-            "titulo": "Novo Caged, do Ministério do Trabalho e Emprego: empregos com carteira assinada (pesquise pelo nome)",
-            "curto": "Novo Caged"
+            "titulo": "Novo Caged: empregos com carteira assinada (pesquise pelo nome)"
           },
           {
-            "titulo": "Fórum Econômico Mundial: relatório Future of Jobs, com projeções até 2030 (em inglês; pesquise pelo nome)",
-            "curto": "Fórum Econômico Mundial (Future of Jobs)"
-          },
-          {
-            "titulo": "OCDE: estudos sobre emprego e habilidades (pesquise pelo nome)",
-            "curto": "OCDE"
+            "titulo": "Future of Jobs, do Fórum Econômico Mundial: projeções até 2030 (em inglês; pesquise pelo nome)"
           },
           {
             "titulo": "Stack Overflow Developer Survey: uso de IA por programadores (em inglês)",
-            "curto": "Stack Overflow Developer Survey",
             "url": "https://survey.stackoverflow.co/"
           },
           {
-            "titulo": "Gupy: vagas reais de emprego",
-            "curto": "Gupy",
+            "titulo": "Gupy: vagas de emprego",
             "url": "https://portal.gupy.io/"
           },
           {
-            "titulo": "Agência Brasil: notícias",
-            "curto": "Agência Brasil",
-            "url": "https://agenciabrasil.ebc.com.br/"
-          },
-          {
             "titulo": "g1 Tecnologia: notícias",
-            "curto": "g1 Tecnologia",
             "url": "https://g1.globo.com/tecnologia/"
           },
           {
-            "titulo": "Senado Federal: PL 2338/2023, que regulamenta a IA",
-            "curto": "Senado (PL 2338/2023)",
-            "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
+            "titulo": "Agência Brasil: notícias",
+            "url": "https://agenciabrasil.ebc.com.br/"
           }
         ],
-        "fontesNota": "Para o tema 7, procure também vagas da profissão, o conselho profissional da área, quando houver, e notícias sobre ela. Links conferidos em 03/12/2026; precisam de internet."
+        "fontesNota": "Para a pergunta 4, procure também vagas e notícias da profissão."
       }
     },
     {
