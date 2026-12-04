@@ -3724,7 +3724,7 @@ window.WEBLAB_CURSO = {
       "pesquisa": {
         "formato": "Individual · Escrito à mão · Sem apresentação · Entrega no fim da aula",
         "pdf": "materiais/Trabalho-de-Pesquisa-04dez.pdf",
-        "enunciado": "Escreva um texto de 30 a 40 linhas respondendo às 5 perguntas abaixo, com as suas palavras e com dados da sua pesquisa.",
+        "enunciado": "Responda às 5 perguntas abaixo com as suas palavras e com dados da sua pesquisa, em até 5 linhas de argumentação para cada pergunta.",
         "perguntas": [
           "Como está o mercado de trabalho em TI no Brasil hoje? Fale das áreas em alta, dos salários e das formas de contratação (CLT, PJ, remoto).",
           "Como a IA já está mudando o trabalho em TI?",
