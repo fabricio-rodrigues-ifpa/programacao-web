@@ -3,8 +3,11 @@ window.WEBLAB_CURSO = {
   "professor": "Fabrício Rodrigues",
   "inicio": "2026-10-16",
   "fim": "2026-12-18",
-  "semAula": "2026-11-20",
-  "encontros": 9,
+  "semAula": [
+    "2026-11-20",
+    "2026-12-11"
+  ],
+  "encontros": 8,
   "minutosPorEncontro": 100,
   "aulasDe50": 18,
   "horasRelogio": 15,
@@ -3711,1193 +3714,175 @@ window.WEBLAB_CURSO = {
       ]
     },
     {
-      "id": "aula-07",
+      "id": "pesquisa-04dez",
       "data": "2026-12-04",
       "dataCurta": "04/12",
       "numero": "07",
-      "eixo": "Integração",
-      "titulo": "Um formulário que reage ao contexto",
-      "subtitulo": "Campos condicionais, estado e organização das funções",
-      "produto": "Pasta com index.html, style.css e script.js em ZIP, acompanhada do registro de testes em TXT.",
-      "objetivos": [
-        "Mostrar um campo adicional somente quando sua opção for escolhida.",
-        "Coordenar hidden, disabled e required.",
-        "Repetir a coleta e o reinício sem valores de uma opção antiga."
-      ],
-      "retomada": "Continue a mesma pasta do chamado de suporte criada em 23/10. Faça uma cópia de segurança antes de alterar. Se precisar recuperar o ponto de partida, extraia a base de apoio desta data em outra pasta. Retome o projeto e a explicação da aula anterior. Se não tiver os arquivos, baixe a base deste encontro: ela contém o ponto de partida necessário.",
-      "conceitos": [
-        "Evento change",
-        "hidden e disabled",
-        "required condicional",
-        "Funções e manutenção"
-      ],
-      "secoes": [
-        {
-          "titulo": "A interface responde a uma escolha",
-          "texto": [
-            "O HTML da base já contém o bloco de outra categoria e um input inicialmente disabled. A função de estado deve ler o select e atualizar o conjunto de propriedades.",
-            "Registre change no select e chame a função ao iniciar a página. Organize a regra em uma função, para também aplicá-la depois de reset. Não espalhe a mesma decisão em vários handlers."
-          ],
-          "codigo": "function atualizarOutro() {\n  const ativo = categoria.value === 'outro';\n  blocoOutro.hidden = !ativo;\n  outro.disabled = !ativo;\n  outro.required = ativo;\n  if (!ativo) outro.value = '';\n}\ncategoria.addEventListener('change', atualizarOutro);\natualizarOutro();",
-          "refs": [
-            "disabled",
-            "submit"
-          ]
-        },
-        {
-          "titulo": "Esconder não desativa o controle",
-          "texto": [
-            "hidden altera a apresentação do bloco. Um campo obrigatório somente escondido ainda pode interferir na validação. disabled retira o controle da validação e da coleta normal de dados.",
-            "required deve ficar ativo apenas quando o campo é necessário. Ao desativar a opção, o projeto apaga o valor antigo para não sugerir um dado que deixou de pertencer à escolha atual."
-          ],
-          "codigo": "// hidden controla a apresentação do bloco.\n// disabled retira o campo da validação e do FormData.\n// required pede um valor quando o campo está ativo.",
-          "refs": [
-            "disabled",
-            "formdata"
-          ]
-        },
-        {
-          "titulo": "Conferência do fluxo inteiro",
-          "texto": [
-            "Teste entrar em Outro, tentar sem preencher, informar um detalhe e gerar o resumo. Depois retorne a Hardware e confira que o detalhe não aparece na coleta.",
-            "Use Novo preenchimento para conferir reset e reaplicação do estado. Revise a comparação dos e-mails e as mensagens: acrescentar uma condição não deve quebrar as regras anteriores."
-          ],
-          "codigo": "",
-          "refs": [
-            "custom",
-            "disabled"
-          ]
-        }
-      ],
-      "atividade": [
-        "Continue seu chamado de suporte da aula anterior; se precisar, use o ZIP da data como base de apoio. Abra a pasta no VS Code e execute index.html com Live Server.",
-        "Criar a função de estado, escutar change e aplicá-la na inicialização.",
-        "Manter o campo adicional obrigatório apenas em Outro e incluir seu valor no resumo somente quando coletado.",
-        "Testar todas as transições e executar novamente os casos de validação das aulas anteriores."
-      ],
-      "checklist": [
-        "Implementei os requisitos da atividade desta aula.",
-        "Testei os casos da tabela e registrei o resultado observado.",
-        "Consigo explicar uma decisão e uma correção.",
-        "Guardei o ZIP e o TXT com nome, turma e aula."
-      ],
-      "agenda": [
-        {
-          "acao": "Retomada e observação do problema."
-        },
-        {
-          "acao": "Explicação dos conceitos e demonstração dos exemplos."
-        },
-        {
-          "acao": "Construção individual no VS Code."
-        },
-        {
-          "acao": "Testes por um colega e correções."
-        },
-        {
-          "acao": "Explicação, registro e entrega dos arquivos."
-        }
-      ],
-      "avaliacao": "Observar o resultado, os testes e uma explicação individual. O uso de uma base pronta não comprova que o aluno consegue explicar o código.",
-      "curiosidade": "Um campo com hidden no bloco pode continuar existindo no DOM. Um controle disabled normalmente fica fora de FormData.",
-      "refs": [
-        "disabled",
-        "submit",
-        "formdata",
-        "custom",
-        "vscode",
-        "liveserver"
-      ],
-      "extensao": "Explique uma alternativa de implementação e compare seu comportamento com o requisito. Conclua primeiro os casos essenciais.",
-      "apoio": "Desenhar uma tabela com dois estados antes de escrever a função. Testar cada propriedade separadamente e só então integrar o resumo. Use a imagem para conferir o controle e a sequência do quadro para localizar cada alteração. Não avance para a etapa seguinte antes de salvar e observar a atual.",
-      "mapa": [
-        [
-          "Categoria",
-          "Estado do campo adicional"
+      "eixo": "Pesquisa",
+      "titulo": "Trabalho de pesquisa: mercado de trabalho em TI e IA",
+      "subtitulo": "Cenário atual e projeções da área, o curso que você pretende fazer e a sua opinião, escritos à mão e entregues na própria aula.",
+      "pesquisa": {
+        "formato": "Individual · 4 horários de 50 minutos · Sem apresentação · Entrega na própria aula",
+        "pdf": "materiais/Trabalho-de-Pesquisa-04dez.pdf",
+        "entrega": [
+          "A ficha de pesquisa preenchida à mão, com as fontes de cada tema.",
+          "O texto de síntese escrito à mão, de 30 a 40 linhas, mais o parágrafo sobre o uso da IA.",
+          "Nome e turma em todas as folhas. A ficha vai junto com o texto, ao final do 4º horário."
         ],
-        [
-          "Outra opção não escolhida",
-          "Bloco oculto, campo desabilitado e não obrigatório."
-        ],
-        [
-          "Outro escolhido",
-          "Bloco visível, campo habilitado e obrigatório."
-        ],
-        [
-          "Retorno a uma categoria comum",
-          "Limpar o valor antigo e desativar o campo."
-        ],
-        [
-          "Coleta",
-          "Somente os campos participantes entram no FormData."
-        ]
-      ],
-      "testes": [
-        [
-          "Caso",
-          "Resultado esperado"
-        ],
-        [
-          "Abertura com categoria vazia",
-          "Campo adicional oculto e desabilitado."
-        ],
-        [
-          "Escolher Outro sem detalhar",
-          "Campo visível e obrigatório."
-        ],
-        [
-          "Outro com detalhe e dados válidos",
-          "Resumo inclui a outra categoria."
-        ],
-        [
-          "Trocar de Outro para Hardware",
-          "Bloco oculto e valor antigo limpo."
-        ],
-        [
-          "Gerar resumo após sair de Outro",
-          "Não inclui outra_categoria."
-        ],
-        [
-          "Novo preenchimento",
-          "Estado inicial reaplicado."
-        ]
-      ],
-      "erros": [
-        "hidden sozinho não expressa a participação do campo.",
-        "Não deixar required ativo num campo desabilitado por lógica incompleta.",
-        "reset não substitui a reaplicação explícita da regra de estado."
-      ],
-      "saida": "Que diferença existe entre esconder um campo e desabilitá-lo?",
-      "slidePDF": "materiais/Slides-Aula-07.pdf",
-      "aulaPDF": "materiais/Aula-07-Formularios.pdf",
-      "projetoZIP": "materiais/Aula-07-Projeto.zip",
-      "modelo": "pratica/aula-07-modelo.html",
-      "slides": [
-        {
-          "titulo": "Um formulário que reage ao contexto",
-          "texto": [
-            "Campos condicionais, estado e organização das funções",
-            "Continue o chamado de suporte."
-          ],
-          "tipo": "capa",
-          "numero": 1,
-          "aula": "07",
-          "data": "04/12"
-        },
-        {
-          "titulo": "O que vamos construir",
-          "texto": [
-            "Campos condicionais, estado e organização das funções",
-            "Relacione o resultado visível às alterações desta aula."
-          ],
-          "tipo": "texto",
-          "numero": 2,
-          "aula": "07",
-          "data": "04/12",
-          "figura": "materiais/Figura-07-condicional.png"
-        },
-        {
-          "titulo": "Mapa da aula",
-          "texto": [
-            "Siga esta ordem; reteste a cada alteração."
-          ],
-          "tipo": "mapa",
-          "numero": 3,
-          "aula": "07",
-          "data": "04/12",
-          "mapa": [
+        "ia": "Vale pesquisar com IA, sites, relatórios e notícias. A nota avalia a sua síntese, e não a busca. Anote qual IA usou e a pergunta que fez, e confira pelo menos um dado de cada tema em outra fonte: a IA pode trazer números antigos ou errados, e descobrir isso também faz parte do trabalho.",
+        "ficha": {
+          "titulo": "Parte 1 · Ficha de pesquisa (1º e 2º horários)",
+          "texto": "Pesquise cada tema e anote em tópicos curtos, com as suas palavras. Não copie parágrafos: na hora do texto, você vai consultar só a ficha. Sem a ficha impressa, use uma folha com os mesmos campos.",
+          "campos": [
             [
-              "1 · Adicionar o campo complementar",
-              "O campo começa oculto e desativado."
+              "Cenário atual",
+              "O que acontece hoje, com pelo menos 1 dado (número, porcentagem ou valor)."
             ],
             [
-              "2 · Sincronizar o estado",
-              "Outro mostra e exige o campo. Hardware esconde e retira o controle da coleta."
+              "Projeção",
+              "O que se espera para os próximos anos."
             ],
             [
-              "3 · Repetir o ciclo completo",
-              "Nenhum valor antigo reaparece no resumo; reiniciar restaura o estado inicial."
-            ]
-          ]
-        },
-        {
-          "titulo": "Exemplo: A interface responde a uma escolha",
-          "texto": [
-            "Ajuste o trecho no local indicado. Salve e confira o comportamento antes de avançar."
-          ],
-          "tipo": "codigo",
-          "codigo": "function atualizarOutro() {\n  const ativo = categoria.value === 'outro';\n  blocoOutro.hidden = !ativo;\n  outro.disabled = !ativo;\n  outro.required = ativo;\n  if (!ativo) outro.value = '';\n}\ncategoria.addEventListener('change', atualizarOutro);\natualizarOutro();",
-          "refs": [
-            "disabled",
-            "submit"
-          ],
-          "numero": 4,
-          "aula": "07",
-          "data": "04/12",
-          "onde": "script.js: após selecionar categoria, blocoOutro e outro; antes do listener de submit.",
-          "quadro": "Crie div#bloco-outro hidden e input#outra_categoria name=\"outra_categoria\" disabled maxlength=\"100\" com label."
-        },
-        {
-          "titulo": "Exemplo: Esconder não desativa o controle",
-          "texto": [
-            "Ajuste o trecho no local indicado. Salve e confira o comportamento antes de avançar."
-          ],
-          "tipo": "codigo",
-          "codigo": "// hidden controla a apresentação do bloco.\n// disabled retira o campo da validação e do FormData.\n// required pede um valor quando o campo está ativo.",
-          "refs": [
-            "disabled",
-            "formdata"
-          ],
-          "numero": 5,
-          "aula": "07",
-          "data": "04/12",
-          "onde": "script.js: após selecionar categoria, blocoOutro e outro; antes do listener de submit.",
-          "quadro": "Se categoria for outro: hidden=false, disabled=false, required=true. Fora disso: inverta e limpe o valor."
-        },
-        {
-          "titulo": "Conferência do fluxo inteiro",
-          "texto": [
-            "Teste entrar em Outro, tentar sem preencher, informar um detalhe e gerar o resumo. Depois retorne a Hardware e confira que o detalhe não aparece na coleta.",
-            "Use Novo preenchimento para conferir reset e reaplicação do estado. Revise a comparação dos e-mails e as mensagens: acrescentar uma condição não deve quebrar as regras anteriores."
-          ],
-          "tipo": "texto",
-          "refs": [
-            "custom",
-            "disabled"
-          ],
-          "numero": 6,
-          "aula": "07",
-          "data": "04/12",
-          "figura": "materiais/Figura-07-condicional.png"
-        },
-        {
-          "titulo": "Atividade no VS Code",
-          "texto": [
-            "Agora altere sua versão seguindo as etapas da aula.",
-            "A base de apoio deve ser usada apenas se precisar recuperar o ponto de partida."
-          ],
-          "tipo": "texto",
-          "numero": 7,
-          "aula": "07",
-          "data": "04/12"
-        },
-        {
-          "titulo": "Conferência dos testes",
-          "texto": [],
-          "tipo": "tabela",
-          "tabela": [
-            [
-              "Caso",
-              "Resultado esperado"
+              "Fonte e data",
+              "Site ou relatório e o ano. Se veio da IA, qual IA e qual pergunta você fez."
             ],
             [
-              "Abertura com categoria vazia",
-              "Campo adicional oculto e desabilitado."
-            ],
-            [
-              "Escolher Outro sem detalhar",
-              "Campo visível e obrigatório."
-            ],
-            [
-              "Outro com detalhe e dados válidos",
-              "Resumo inclui a outra categoria."
-            ],
-            [
-              "Trocar de Outro para Hardware",
-              "Bloco oculto e valor antigo limpo."
-            ],
-            [
-              "Gerar resumo após sair de Outro",
-              "Não inclui outra_categoria."
+              "Conferência",
+              "Um dado do tema conferido em outra fonte: qual fonte e se o dado se confirmou."
             ]
           ],
-          "numero": 8,
-          "aula": "07",
-          "data": "04/12"
+          "temas": [
+            "Falta ou sobra profissional de TI no Brasil?",
+            "Quais áreas estão em alta e quais estão em baixa: desenvolvimento, dados, segurança, nuvem, IA?",
+            "Salários e formas de trabalho: CLT, PJ, trabalho remoto e empresas estrangeiras.",
+            "A IA no trabalho de TI: como já é usada e o que muda nas vagas.",
+            "Habilidades que o mercado pede hoje e deve pedir no futuro.",
+            "Riscos e regras da IA: golpes, dados pessoais e regulamentação (PL 2338/2023).",
+            "O curso que você pretende fazer: qual é, como está o mercado de trabalho dele hoje e o que se espera para os próximos anos. A IA e a tecnologia devem mudar essa profissão? Se ainda não decidiu, escolha o curso que mais considera."
+          ]
         },
-        {
-          "titulo": "Conferência dos testes (continuação)",
-          "texto": [],
-          "tipo": "tabela",
-          "tabela": [
-            [
-              "Caso",
-              "Resultado esperado"
-            ],
-            [
-              "Novo preenchimento",
-              "Estado inicial reaplicado."
-            ]
+        "texto": {
+          "titulo": "Parte 2 · Texto de síntese (3º e 4º horários)",
+          "intro": "Escreva à mão, consultando só a ficha, de 30 a 40 linhas, em 5 partes:",
+          "partes": [
+            "O mercado de TI hoje: como está, com pelo menos 2 dados da ficha.",
+            "A IA no trabalho: como a IA está mudando o trabalho na área.",
+            "As projeções: o que se espera para os próximos anos e se as fontes concordam entre si.",
+            "O curso que pretendo fazer: como está o mercado dele hoje e no futuro, com pelo menos 1 dado da ficha, e se o que encontrei confirma ou muda a minha escolha.",
+            "Minha opinião: o que achei convincente, do que duvido e o que isso significa para quem está entrando no mercado de trabalho agora."
           ],
-          "numero": 9,
-          "aula": "07",
-          "data": "04/12"
+          "ia": {
+            "titulo": "Para fechar: como usei a IA na pesquisa",
+            "texto": "Um parágrafo curto, de cerca de 5 linhas: o que você perguntou, o que conferiu e se a IA errou em algo."
+          },
+          "regra": "Durante o texto, a consulta é só à ficha. Por isso, anote bem na Parte 1."
         },
-        {
-          "titulo": "Registro e entrega",
-          "texto": [
-            "Salve index.html, style.css e script.js. Compacte a pasta em ZIP.",
-            "Abra o registro de testes da aula, informe nome e turma e baixe o TXT.",
-            "Entregue ZIP e TXT ao professor na aula. Os downloads não são enviados automaticamente."
+        "horarios": [
+          [
+            "1º horário",
+            "Ficha: temas 1 a 4."
           ],
-          "tipo": "texto",
-          "numero": 10,
-          "aula": "07",
-          "data": "04/12"
-        },
-        {
-          "titulo": "Uma explicação para fechar",
-          "texto": [
-            "Que diferença existe entre esconder um campo e desabilitá-lo?",
-            "Guarde a versão desta aula: ela será o ponto de partida para a continuidade."
+          [
+            "2º horário",
+            "Ficha: temas 5 a 7 e conferência dos dados."
           ],
-          "tipo": "texto",
-          "numero": 11,
-          "aula": "07",
-          "data": "04/12"
-        }
-      ],
-      "passos": [
-        {
-          "titulo": "1 · Adicionar o campo complementar",
-          "onde": "index.html: dentro de div.campos, após categoria.",
-          "quadro": "Crie div#bloco-outro hidden e input#outra_categoria name=\"outra_categoria\" disabled maxlength=\"100\" com label.",
-          "resultado": "O campo começa oculto e desativado.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "<div class=\"campo\" id=\"bloco-outro\" hidden>\n  <label for=\"outra_categoria\">Qual outra categoria? (obrigatório quando ativo)</label>\n  <input id=\"outra_categoria\" name=\"outra_categoria\" type=\"text\"\n    maxlength=\"100\" disabled>\n</div>",
-          "figura": "materiais/Figura-07-condicional.png",
-          "exibirFigura": false
-        },
-        {
-          "titulo": "2 · Sincronizar o estado",
-          "onde": "script.js: acrescente atualizarOutro e associe change à categoria.",
-          "quadro": "Se categoria for outro: hidden=false, disabled=false, required=true. Fora disso: inverta e limpe o valor.",
-          "resultado": "Outro mostra e exige o campo. Hardware esconde e retira o controle da coleta.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "const categoria = document.querySelector('#categoria');\nconst blocoOutro = document.querySelector('#bloco-outro');\nconst outro = document.querySelector('#outra_categoria');\n// Acrescente atualizarOutro e o listener change do conteúdo.",
-          "figura": "materiais/Figura-07-condicional.png",
-          "exibirFigura": true
-        },
-        {
-          "titulo": "3 · Repetir o ciclo completo",
-          "onde": "script.js: chame atualizarOutro na inicialização e depois de form.reset().",
-          "quadro": "Teste Outro → preencher → Hardware → enviar → Novo preenchimento.",
-          "resultado": "Nenhum valor antigo reaparece no resumo; reiniciar restaura o estado inicial.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "// Uma vez, após definir atualizarOutro e o listener change:\natualizarOutro();\n// No listener de #novo, depois de form.reset():\natualizarOutro();",
-          "figura": "materiais/Figura-07-condicional.png",
-          "exibirFigura": false
-        }
-      ],
-      "codigoConferencia": [
-        {
-          "nome": "index.html",
-          "codigo": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>\n      Chamado de suporte ao laboratório - WebLab\n    </title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer>\n    </script>\n  </head>\n  <body>\n    <header>\n      <a class=\"voltar\"\n        href=\"https://fabricio-rodrigues-ifpa.github.io/programacao-web/aulas.html?id=aula-07\">\n        ← Voltar à aula no portal (internet)\n      </a>\n      <h1>\n        Chamado de suporte ao laboratório\n      </h1>\n      <p>\n        Modelo de referência para consultar depois de sua tentativa.\n      </p>\n      <p class=\"aviso\">\n        Simulação local com dados fictícios. Não abre uma solicitação real.\n      </p>\n    </header>\n    <main>\n      <form id=\"formulario\">\n        <p>\n          Os rótulos indicam os campos obrigatórios. Os demais são opcionais.\n        </p>\n        <div class=\"campos\">\n          <div class=\"campo\">\n            <label for=\"solicitante\">\n              Solicitante fictício (obrigatório)\n            </label>\n            <input id=\"solicitante\" name=\"solicitante\" type=\"text\" required minlength=\"2\" maxlength=\"60\"\n              autocomplete=\"off\">\n          </div>\n          <div class=\"campo\">\n            <label for=\"equipamento\">\n              Equipamento (obrigatório)\n            </label>\n            <input id=\"equipamento\" name=\"equipamento\" type=\"text\" required minlength=\"2\" maxlength=\"20\"\n              placeholder=\"Ex.: PC-07\" aria-describedby=\"ajuda-equipamento\">\n            <p class=\"ajuda\" id=\"ajuda-equipamento\">\n              Use um código, não uma quantidade.\n            </p>\n          </div>\n          <div class=\"campo\">\n            <label for=\"contato\">\n              E-mail fictício (obrigatório)\n            </label>\n            <input id=\"contato\" name=\"contato\" type=\"email\" required autocomplete=\"off\"\n              placeholder=\"estudante@example.com\">\n          </div>\n          <div class=\"campo\">\n            <label for=\"confirmar\">\n              Repita o e-mail (obrigatório)\n            </label>\n            <input id=\"confirmar\" name=\"confirmar\" type=\"email\" required autocomplete=\"off\"\n              aria-describedby=\"ajuda-confirmar\">\n            <p class=\"ajuda\" id=\"ajuda-confirmar\">\n              Repita exatamente o contato fictício informado.\n            </p>\n          </div>\n          <div class=\"campo\">\n            <label for=\"categoria\">\n              Categoria (obrigatório)\n            </label>\n            <select id=\"categoria\" name=\"categoria\" required>\n              <option value=\"\">\n                Escolha uma opção\n              </option>\n              <option value=\"hardware\">\n                Hardware\n              </option>\n              <option value=\"software\">\n                Software\n              </option>\n              <option value=\"rede\">\n                Rede\n              </option>\n              <option value=\"outro\">\n                Outro\n              </option>\n            </select>\n          </div>\n          <div class=\"campo\" id=\"bloco-outro\" hidden>\n            <label for=\"outra_categoria\">\n              Qual outra categoria? (obrigatório quando ativo)\n            </label>\n            <input id=\"outra_categoria\" name=\"outra_categoria\" type=\"text\" maxlength=\"100\" disabled>\n          </div>\n          <div class=\"campo largo\">\n            <label for=\"descricao\">\n              Descrição do problema (obrigatório)\n            </label>\n            <p class=\"ajuda\" id=\"ajuda-descricao\">\n              Use de 20 a 500 caracteres. Conteúdo formado apenas por espaços não atende à descrição.\n            </p>\n            <textarea id=\"descricao\" name=\"descricao\" rows=\"5\" required minlength=\"20\" maxlength=\"500\"\n              aria-describedby=\"ajuda-descricao\"></textarea>\n          </div>\n        </div>\n        <fieldset>\n          <legend>\n            Prioridade (obrigatória)\n          </legend>\n          <label>\n            <input type=\"radio\" name=\"prioridade\" value=\"normal\" required>\n            Normal\n          </label>\n          <label>\n            <input type=\"radio\" name=\"prioridade\" value=\"alta\">\n            Alta\n          </label>\n        </fieldset>\n        <fieldset>\n          <legend>\n            Sintomas (opcionais)\n          </legend>\n          <label>\n            <input type=\"checkbox\" name=\"sintomas\" value=\"Lentidão\">\n            Lentidão\n          </label>\n          <label>\n            <input type=\"checkbox\" name=\"sintomas\" value=\"Mensagem de erro\">\n            Mensagem de erro\n          </label>\n        </fieldset>\n        <div class=\"acoes\">\n          <button id=\"simular\" type=\"submit\" disabled>\n            Gerar resumo local\n          </button>\n          <button type=\"button\" id=\"novo\">\n            Novo preenchimento\n          </button>\n        </div>\n        <p id=\"status\" role=\"status\">\n        </p>\n      </form>\n      <noscript>\n        <p>\n          Ative JavaScript para habilitar a simulação. Você pode estudar o HTML e o CSS sem executar o envio.\n        </p>\n      </noscript>\n      <section class=\"painel\" id=\"resultado\" hidden aria-labelledby=\"titulo-resumo\">\n        <h2 id=\"titulo-resumo\" tabindex=\"-1\">\n          Resumo da última simulação\n        </h2>\n        <p>\n          Nenhuma solicitação foi enviada ou gravada em um servidor.\n        </p>\n        <dl id=\"dados-resumo\">\n        </dl>\n      </section>\n      <p>\n        <a class=\"voltar\"\n          href=\"https://fabricio-rodrigues-ifpa.github.io/programacao-web/aulas.html?id=aula-07\">\n          ← Voltar à aula no portal (internet)\n        </a>\n      </p>\n    </main>\n    <footer>\n      WebLab - Prof. Fabrício Rodrigues - 2026\n    </footer>\n  </body>\n</html>\n"
-        },
-        {
-          "nome": "style.css",
-          "codigo": "* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font: 1rem/1.65 Arial, sans-serif;\n  color: #183e35;\n  background: #f6f8f1;\n}\nheader, main, footer { width: min(100% - 2rem, 64rem); margin: auto; }\nheader, footer { padding: 1.5rem 0; }\nh1, h2 { line-height: 1.2; }\na { color: #315c30; }\nform, .painel { padding: 1.5rem; border: 1px solid #cad7bd; background: #fff; }\n.campos, .campo { display: grid; gap: .55rem; }\n.campos { gap: 1.2rem; }\n.campo { min-width: 0; align-content: start; }\nlabel, legend { font-weight: bold; }\n.campo > input, .campo > select, .campo > textarea {\n  width: 100%; min-width: 0; padding: .75rem;\n  border: 1px solid #738a68; border-radius: .25rem;\n  color: #183e35; background: #fff;\n}\nbutton, input, select, textarea { font: inherit; }\ntextarea { resize: vertical; }\nfieldset { margin: 1.4rem 0; padding: 1rem; border: 1px solid #9caf8b; }\nfieldset label { display: block; font-weight: normal; margin: .5rem 0; }\n.ajuda { font-size: .9rem; margin: 0; color: #455a3d; }\n.aviso { padding: 1rem; border-left: 4px solid #56783e; background: #e9f1de; }\n.acoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }\nbutton, .voltar { display: inline-block; padding: .7rem 1rem; border: 1px solid #315c30; }\nbutton { cursor: pointer; background: #183e35; color: #fff; }\nbutton:disabled { cursor: not-allowed; opacity: .65; }\n.voltar { color: #183e35; background: #fff; text-decoration: none; }\n#resultado { margin-top: 1.5rem; }\ndt { font-weight: bold; margin-top: .7rem; }\ndd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }\npre { white-space: pre-wrap; overflow-wrap: anywhere; }\n[hidden] { display: none !important; }\n\n:focus-visible {\n  outline: 3px solid #6a8f32;\n  outline-offset: 4px;\n}\n\n@media (min-width: 48rem) {\n  .campos { grid-template-columns: 1fr 1fr; }\n  .largo { grid-column: 1 / -1; }\n}\n\n@media print {\n  .acoes, .voltar { display: none; }\n  body { background: #fff; }\n}\n"
-        },
-        {
-          "nome": "script.js",
-          "codigo": "'use strict';\nconst form = document.querySelector('#formulario');\nconst status = document.querySelector('#status');\nconst botao = document.querySelector('#simular');\nconst resultado = document.querySelector('#resultado');\nconst resumo = document.querySelector('#dados-resumo');\nconst contato = document.querySelector('#contato');\nconst confirmar = document.querySelector('#confirmar');\nconst descricao = document.querySelector('#descricao');\n\nfunction conferirContato() {\n  const diferente = confirmar.value !== contato.value;\n  confirmar.setCustomValidity(\n    confirmar.value && diferente ? 'Repita o mesmo e-mail.' : ''\n  );\n}\ncontato.addEventListener('input', conferirContato);\nconfirmar.addEventListener('input', conferirContato);\n\nfunction conferirDescricao() {\n  const curta = descricao.value.length > 0\n    && descricao.value.trim().length < 20;\n  descricao.setCustomValidity(\n    curta ? 'Descreva o problema com pelo menos 20 caracteres.' : ''\n  );\n}\ndescricao.addEventListener('input', conferirDescricao);\n\nconst categoria = document.querySelector('#categoria');\nconst outro = document.querySelector('#outra_categoria');\nconst blocoOutro = document.querySelector('#bloco-outro');\n\nfunction atualizarOutro() {\n  const ativo = categoria.value === 'outro';\n  blocoOutro.hidden = !ativo;\n  outro.disabled = !ativo;\n  outro.required = ativo;\n  if (!ativo) outro.value = '';\n}\ncategoria.addEventListener('change', atualizarOutro);\natualizarOutro();\n\nfunction adicionarLinha(titulo, valor) {\n  const dt = document.createElement('dt');\n  const dd = document.createElement('dd');\n  dt.textContent = titulo;\n  dd.textContent = String(valor);\n  resumo.append(dt, dd);\n}\n\nfunction mostrarResumo(dados) {\n  resumo.replaceChildren();\n  adicionarLinha('Solicitante fictício', dados.get('solicitante') || '');\n  adicionarLinha('Equipamento', dados.get('equipamento') || '');\n  adicionarLinha('Contato fictício', dados.get('contato') || '');\n  adicionarLinha('Categoria', dados.get('categoria') || '');\n  adicionarLinha('Prioridade', dados.get('prioridade') || '');\n  adicionarLinha('Descrição', dados.get('descricao') || '');\n  adicionarLinha('Sintomas', dados.getAll('sintomas').join(', ') || 'Nenhum selecionado');\n  if (dados.has('outra_categoria')) adicionarLinha('Outra opção', dados.get('outra_categoria'));\n  resultado.hidden = false;\n  status.textContent = 'Simulação concluída. Nenhum dado foi enviado ao servidor.';\n  document.querySelector('#titulo-resumo').focus();\n}\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  conferirContato();\n  conferirDescricao();\n  if (!form.reportValidity()) return;\n  const dados = new FormData(form);\n  mostrarResumo(dados);\n});\n\nform.addEventListener('invalid', () => {\n  status.textContent = 'Confira o campo indicado. Seus valores foram mantidos.';\n}, true);\nform.addEventListener('input', () => {\n  status.textContent = '';\n  resultado.hidden = true;\n});\n\ndocument.querySelector('#novo').addEventListener('click', () => {\n  form.reset();\n  confirmar.setCustomValidity('');\n  descricao.setCustomValidity('');\n  atualizarOutro();\n  resultado.hidden = true;\n  resumo.replaceChildren();\n  status.textContent = '';\n  document.querySelector('#solicitante').focus();\n});\nbotao.disabled = false;\n"
-        }
-      ]
+          [
+            "3º horário",
+            "Texto: partes 1 a 3, consultando só a ficha."
+          ],
+          [
+            "4º horário",
+            "Texto: partes 4 e 5, parágrafo sobre a IA, revisão e entrega da ficha com o texto."
+          ]
+        ],
+        "nota": [
+          [
+            "Ficha completa, com fontes e conferência",
+            "1"
+          ],
+          [
+            "Mercado de TI e IA (partes 1 e 2), com dados e nas suas palavras",
+            "2"
+          ],
+          [
+            "Projeções e comparação entre as fontes (parte 3)",
+            "2"
+          ],
+          [
+            "O curso que pretendo fazer: mercado hoje e no futuro, com dados (parte 4)",
+            "2"
+          ],
+          [
+            "Opinião justificada (parte 5)",
+            "2"
+          ],
+          [
+            "Como usei a IA na pesquisa",
+            "1"
+          ]
+        ],
+        "fontes": [
+          {
+            "titulo": "Brasscom: estudos sobre o mercado de TI no Brasil",
+            "curto": "Brasscom",
+            "url": "https://brasscom.org.br/"
+          },
+          {
+            "titulo": "Novo Caged, do Ministério do Trabalho e Emprego: empregos com carteira assinada (pesquise pelo nome)",
+            "curto": "Novo Caged"
+          },
+          {
+            "titulo": "Fórum Econômico Mundial: relatório Future of Jobs, com projeções até 2030 (em inglês; pesquise pelo nome)",
+            "curto": "Fórum Econômico Mundial (Future of Jobs)"
+          },
+          {
+            "titulo": "OCDE: estudos sobre emprego e habilidades (pesquise pelo nome)",
+            "curto": "OCDE"
+          },
+          {
+            "titulo": "Stack Overflow Developer Survey: uso de IA por programadores (em inglês)",
+            "curto": "Stack Overflow Developer Survey",
+            "url": "https://survey.stackoverflow.co/"
+          },
+          {
+            "titulo": "Gupy: vagas reais de emprego",
+            "curto": "Gupy",
+            "url": "https://portal.gupy.io/"
+          },
+          {
+            "titulo": "Agência Brasil: notícias",
+            "curto": "Agência Brasil",
+            "url": "https://agenciabrasil.ebc.com.br/"
+          },
+          {
+            "titulo": "g1 Tecnologia: notícias",
+            "curto": "g1 Tecnologia",
+            "url": "https://g1.globo.com/tecnologia/"
+          },
+          {
+            "titulo": "Senado Federal: PL 2338/2023, que regulamenta a IA",
+            "curto": "Senado (PL 2338/2023)",
+            "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
+          }
+        ],
+        "fontesNota": "Para o tema 7, procure também vagas da profissão, o conselho profissional da área, quando houver, e notícias sobre ela. Links conferidos em 03/12/2026; precisam de internet."
+      }
     },
     {
-      "id": "aula-08",
-      "data": "2026-12-11",
-      "dataCurta": "11/12",
-      "numero": "08",
-      "eixo": "Avaliação",
-      "titulo": "Avaliação prática: inscrição em oficina",
-      "subtitulo": "Aplicação individual dos conhecimentos de formulários",
-      "produto": "Pasta com index.html, style.css e script.js em ZIP, acompanhada do registro de testes em TXT.",
-      "objetivos": [
-        "Construir um formulário para um contexto diferente do chamado.",
-        "Demonstrar estrutura, responsividade, coleta e validação.",
-        "Registrar testes e explicar uma decisão de implementação."
-      ],
-      "retomada": "Abra a base específica desta data em outra pasta. Retome o projeto e a explicação da aula anterior. Se não tiver os arquivos, baixe a base deste encontro: ela contém o ponto de partida necessário.",
-      "conceitos": [
-        "Avaliação prática individual",
-        "Casos de teste",
-        "Explicação do código",
-        "Entrega organizada"
-      ],
-      "secoes": [
-        {
-          "titulo": "Situação da avaliação",
-          "texto": [
-            "Uma oficina de informática precisa de um protótipo de inscrição. Use somente dados fictícios e mantenha o envio simulado. O professor explicará as regras de consulta e os critérios antes do início.",
-            "O participante deve escolher uma oficina (Redes, Hardware, Web ou Outra oficina) e um turno (Manhã ou Tarde). Materiais que levará são opcionais: Caderno e Notebook."
-          ],
-          "codigo": "",
-          "refs": [
-            "primeiro",
-            "controles"
-          ]
-        },
-        {
-          "titulo": "Especificação dos campos",
-          "texto": [
-            "Participante fictício: texto de 2 a 60 caracteres. Contato e confirmação: formato de e-mail, obrigatórios e iguais. Oficina: select obrigatório com opção inicial vazia. Turno: uma opção obrigatória em radio.",
-            "Objetivo da participação: de 20 a 500 caracteres úteis. Ao escolher Outra oficina, mostrar Tema sugerido, habilitá-lo e torná-lo obrigatório. Ao sair dessa escolha, limpar e desabilitar esse campo."
-          ],
-          "codigo": "",
-          "refs": [
-            "validacao",
-            "disabled"
-          ]
-        },
-        {
-          "titulo": "Comportamento e entrega",
-          "texto": [
-            "Mostrar um resumo local com os dados da inscrição, preservando os dois materiais opcionais se marcados. Tratar valores como texto. Não enviar nem gravar em servidor.",
-            "O formulário deve funcionar em tela estreita e pelo teclado. Manter valores após uma tentativa inválida. O reinício precisa limpar as mensagens e o estado condicional. Entregar os três arquivos em ZIP e o registro TXT."
-          ],
-          "codigo": "",
-          "refs": [
-            "formdata",
-            "labels"
-          ]
-        }
-      ],
-      "atividade": [
-        "Ler os requisitos e os critérios com o professor. Baixar a base da avaliação.",
-        "Construir individualmente o HTML, completar CSS e JavaScript conforme a especificação.",
-        "Realizar os testes da tabela e registrar os resultados reais, inclusive o que ainda falhou.",
-        "Entregar ZIP e TXT e explicar um campo, uma regra e um teste ao professor."
-      ],
-      "checklist": [
-        "Implementei os requisitos da atividade desta aula.",
-        "Testei os casos da tabela e registrei o resultado observado.",
-        "Consigo explicar uma decisão e uma correção.",
-        "Guardei o ZIP e o TXT com nome, turma e aula."
-      ],
-      "agenda": [
-        {
-          "acao": "Leitura da proposta e dos critérios."
-        },
-        {
-          "acao": "Construção individual da solução."
-        },
-        {
-          "acao": "Testes e explicação individual."
-        },
-        {
-          "acao": "Registro e entrega dos arquivos."
-        }
-      ],
-      "avaliacao": "Observar o resultado, os testes e uma explicação individual. O uso de uma base pronta não comprova que o aluno consegue explicar o código.",
-      "curiosidade": "Um teste que registra a entrada e o resultado esperado pode ser repetido por outra pessoa e ajuda a localizar um defeito.",
-      "refs": [
-        "primeiro",
-        "controles",
-        "validacao",
-        "disabled",
-        "formdata",
-        "labels",
-        "vscode",
-        "liveserver"
-      ],
-      "extensao": "Explique uma alternativa de implementação e compare seu comportamento com o requisito. Conclua primeiro os casos essenciais.",
-      "apoio": "Aplicar somente os apoios compatíveis com as regras de avaliação da turma e registrar o apoio. Ajustar exigências conforme adaptações já previstas pelo professor. Use a imagem para conferir o controle e a sequência do quadro para localizar cada alteração. Não avance para a etapa seguinte antes de salvar e observar a atual.",
-      "mapa": [
-        [
-          "Critério",
-          "Valor proposto"
-        ],
-        [
-          "HTML e controles adequados",
-          "2 pontos."
-        ],
-        [
-          "CSS, rótulos e teclado",
-          "2 pontos."
-        ],
-        [
-          "Coleta e resumo local",
-          "2 pontos."
-        ],
-        [
-          "Validação e campo condicional",
-          "2 pontos."
-        ],
-        [
-          "Testes e explicação individual",
-          "2 pontos."
-        ]
-      ],
-      "testes": [
-        [
-          "Caso",
-          "Resultado esperado"
-        ],
-        [
-          "Obrigatórios vazios",
-          "Bloqueio da tentativa."
-        ],
-        [
-          "E-mails diferentes e depois corrigidos",
-          "Erro comunicado e mensagem limpa ao corrigir."
-        ],
-        [
-          "Outra oficina sem tema",
-          "Tema obrigatório."
-        ],
-        [
-          "Trocar de Outra oficina para Web",
-          "Tema deixa a validação e a coleta."
-        ],
-        [
-          "Caderno e Notebook marcados",
-          "Resumo preserva os dois materiais."
-        ],
-        [
-          "Texto com sinais de tag no objetivo",
-          "Aparece como texto literal."
-        ],
-        [
-          "Tela estreita e teclado",
-          "Campos alcançáveis e foco visível."
-        ],
-        [
-          "Novo preenchimento",
-          "Regras e estado voltam à condição inicial."
-        ]
-      ],
-      "erros": [
-        "A entrega visual não substitui a explicação do código.",
-        "Não importar o resumo completo do projeto de chamado sem adaptar os names.",
-        "O registro de teste precisa distinguir previsão e resultado observado."
-      ],
-      "saida": "Qual requisito você demonstrou com maior autonomia? Qual precisa corrigir?",
-      "slidePDF": "materiais/Slides-Aula-08.pdf",
-      "aulaPDF": "materiais/Aula-08-Formularios.pdf",
-      "projetoZIP": "materiais/Aula-08-Projeto.zip",
-      "modelo": null,
-      "slides": [
-        {
-          "titulo": "Avaliação prática: inscrição em oficina",
-          "texto": [
-            "Aplicação individual dos conhecimentos de formulários",
-            "Use a nova base da atividade e demonstre o que aprendeu."
-          ],
-          "tipo": "capa",
-          "numero": 1,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "O que vamos construir",
-          "texto": [
-            "Aplicação individual dos conhecimentos de formulários",
-            "Relacione o resultado visível às alterações desta aula."
-          ],
-          "tipo": "texto",
-          "numero": 2,
-          "aula": "08",
-          "data": "11/12",
-          "figura": "materiais/Figura-08-avaliacao.png"
-        },
-        {
-          "titulo": "Mapa da aula",
-          "texto": [
-            "Siga esta ordem; reteste a cada alteração."
-          ],
-          "tipo": "mapa",
-          "numero": 3,
-          "aula": "08",
-          "data": "11/12",
-          "mapa": [
-            [
-              "1 · Ler antes de implementar",
-              "Uma base nova permite demonstrar o que você aprendeu no projeto contínuo."
-            ],
-            [
-              "2 · Construir e testar individualmente",
-              "Entregue evidências reais; o professor considera código, comportamento e explicação."
-            ]
-          ]
-        },
-        {
-          "titulo": "Critérios propostos para a avaliação",
-          "texto": [
-            "Conheça os critérios antes de começar. O professor orienta as regras de consulta e adaptações."
-          ],
-          "tipo": "tabela",
-          "refs": [
-            "primeiro",
-            "controles"
-          ],
-          "numero": 4,
-          "aula": "08",
-          "data": "11/12",
-          "tabela": [
-            [
-              "Dimensão",
-              "Pontos"
-            ],
-            [
-              "HTML e controles",
-              "2"
-            ],
-            [
-              "CSS e acessibilidade de uso",
-              "2"
-            ],
-            [
-              "Coleta e resumo local",
-              "2"
-            ],
-            [
-              "Validação e estado condicional",
-              "2"
-            ],
-            [
-              "Testes e explicação individual",
-              "2"
-            ]
-          ]
-        },
-        {
-          "titulo": "Especificação dos campos",
-          "texto": [
-            "Participante: 2 a 60 caracteres. Contato e confirmação: e-mails obrigatórios e iguais.",
-            "Oficina: select obrigatório. Turno: uma escolha em radio. Recursos: escolhas opcionais.",
-            "Objetivo: 20 a 500 caracteres úteis. Outra oficina ativa e exige Tema sugerido.",
-            "Ao sair de Outra oficina, limpe e desabilite o campo complementar. Confira os nomes na ficha."
-          ],
-          "tipo": "texto",
-          "refs": [
-            "validacao",
-            "disabled"
-          ],
-          "numero": 5,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "Comportamento e entrega",
-          "texto": [
-            "Mostrar um resumo local com os dados da inscrição, preservando os dois materiais opcionais se marcados. Tratar valores como texto. Não enviar nem gravar em servidor.",
-            "O formulário deve funcionar em tela estreita e pelo teclado. Manter valores após uma tentativa inválida. O reinício precisa limpar as mensagens e o estado condicional. Entregar os três arquivos em ZIP e o registro TXT."
-          ],
-          "tipo": "texto",
-          "refs": [
-            "formdata",
-            "labels"
-          ],
-          "numero": 6,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "Atividade no VS Code",
-          "texto": [
-            "Agora altere sua versão seguindo as etapas da aula.",
-            "Use a base específica e cumpra os requisitos da ficha."
-          ],
-          "tipo": "texto",
-          "numero": 7,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "Conferência dos testes",
-          "texto": [],
-          "tipo": "tabela",
-          "tabela": [
-            [
-              "Caso",
-              "Resultado esperado"
-            ],
-            [
-              "Obrigatórios vazios",
-              "Bloqueio da tentativa."
-            ],
-            [
-              "E-mails diferentes e depois corrigidos",
-              "Erro comunicado e mensagem limpa ao corrigir."
-            ],
-            [
-              "Outra oficina sem tema",
-              "Tema obrigatório."
-            ],
-            [
-              "Trocar de Outra oficina para Web",
-              "Tema deixa a validação e a coleta."
-            ],
-            [
-              "Caderno e Notebook marcados",
-              "Resumo preserva os dois materiais."
-            ]
-          ],
-          "numero": 8,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "Conferência dos testes (continuação)",
-          "texto": [],
-          "tipo": "tabela",
-          "tabela": [
-            [
-              "Caso",
-              "Resultado esperado"
-            ],
-            [
-              "Texto com sinais de tag no objetivo",
-              "Aparece como texto literal."
-            ],
-            [
-              "Tela estreita e teclado",
-              "Campos alcançáveis e foco visível."
-            ],
-            [
-              "Novo preenchimento",
-              "Regras e estado voltam à condição inicial."
-            ]
-          ],
-          "numero": 9,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "Registro e entrega",
-          "texto": [
-            "Salve index.html, style.css e script.js. Compacte a pasta em ZIP.",
-            "Abra o registro de testes da aula, informe nome e turma e baixe o TXT.",
-            "Entregue ZIP e TXT ao professor na aula. Os downloads não são enviados automaticamente."
-          ],
-          "tipo": "texto",
-          "numero": 10,
-          "aula": "08",
-          "data": "11/12"
-        },
-        {
-          "titulo": "Uma explicação para fechar",
-          "texto": [
-            "Qual requisito você demonstrou com maior autonomia? Qual precisa corrigir?",
-            "Guarde o projeto e o registro para a devolutiva e as correções de 18/12."
-          ],
-          "tipo": "texto",
-          "numero": 11,
-          "aula": "08",
-          "data": "11/12"
-        }
-      ],
-      "passos": [
-        {
-          "titulo": "1 · Ler antes de implementar",
-          "onde": "Abra a base específica de 11/12. Esta é uma nova aplicação: inscrição em oficina.",
-          "quadro": "Compare a especificação com os controles necessários; planeje a ordem.",
-          "resultado": "Uma base nova permite demonstrar o que você aprendeu no projeto contínuo.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "",
-          "figura": "materiais/Figura-08-avaliacao.png",
-          "exibirFigura": true
-        },
-        {
-          "titulo": "2 · Construir e testar individualmente",
-          "onde": "Edite index.html e script.js; o CSS de apoio está pronto.",
-          "quadro": "Implemente os requisitos da ficha e registre também o que não conseguiu concluir.",
-          "resultado": "Entregue evidências reais; o professor considera código, comportamento e explicação.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "",
-          "figura": "materiais/Figura-08-avaliacao.png",
-          "exibirFigura": false
-        }
-      ],
-      "criterios": [
-        [
-          "HTML e controles",
-          "2"
-        ],
-        [
-          "CSS e acessibilidade de uso",
-          "2"
-        ],
-        [
-          "Coleta e resumo local",
-          "2"
-        ],
-        [
-          "Validação e estado condicional",
-          "2"
-        ],
-        [
-          "Testes e explicação individual",
-          "2"
-        ]
-      ]
-    },
-    {
-      "id": "aula-09",
+      "id": "finalizacao-18dez",
       "data": "2026-12-18",
       "dataCurta": "18/12",
-      "numero": "09",
-      "eixo": "Devolutiva e recuperação",
-      "titulo": "Corrigir, recuperar e concluir",
-      "subtitulo": "Devolutiva, depuração e nova evidência de aprendizagem",
-      "produto": "Pasta com index.html, style.css e script.js em ZIP, acompanhada do registro de testes em TXT.",
-      "objetivos": [
-        "Interpretar a devolutiva com base em critérios e testes.",
-        "Localizar e corrigir defeitos de rótulo, coleta e estado.",
-        "Demonstrar novamente os critérios pendentes."
-      ],
-      "retomada": "Abra a base específica desta data em outra pasta. Retome o projeto e a explicação da aula anterior. Se não tiver os arquivos, baixe a base deste encontro: ela contém o ponto de partida necessário.",
-      "conceitos": [
-        "Devolutiva",
-        "Correção e novo teste",
-        "Recuperação",
-        "Portfólio e continuidade"
-      ],
-      "secoes": [
-        {
-          "titulo": "Devolutiva sem presumir os resultados",
-          "texto": [
-            "O professor devolve a avaliação real com os critérios e as evidências observadas. Não existe uma nota antecipada neste material. Escolha o que precisa retomar a partir dessa devolutiva.",
-            "O projeto de recuperação contém defeitos intencionais para investigar. Quem já demonstrou os critérios pode explicar os defeitos e ampliar os testes, conforme orientação do professor."
-          ],
-          "codigo": "",
-          "refs": [
-            "labels",
-            "mensagens"
-          ]
-        },
-        {
-          "titulo": "Investigação de rótulos e coleta",
-          "texto": [
-            "Clique no rótulo de contato e observe o foco. Compare for com o id. Depois confira se o campo possui name e se a coleta usa o formulário correto.",
-            "Faça uma mudança por vez e repita o mesmo teste. Um formulário vazio de dados no resumo pode indicar um problema de coleta, mesmo que os campos tenham sido preenchidos."
-          ],
-          "codigo": "const dados = new FormData(form);\nconst contato = dados.get('contato');\nconst sintomas = dados.getAll('sintomas');\n// getAll preserva várias opções com o mesmo name.",
-          "refs": [
-            "labels",
-            "formdata"
-          ]
-        },
-        {
-          "titulo": "Estado e nova tentativa",
-          "texto": [
-            "Alterne a opção Outra oficina e confira visibilidade, obrigatoriedade e participação do tema sugerido. Compare as propriedades com a tabela de estados estudada.",
-            "Documente o problema, a hipótese, a alteração feita e o resultado depois da correção. Use uma tarefa equivalente para demonstrar os critérios ainda pendentes; siga as regras de recuperação da turma."
-          ],
-          "codigo": "// hidden controla a apresentação do bloco.\n// disabled retira o campo da validação e do FormData.\n// required pede um valor quando o campo está ativo.",
-          "refs": [
-            "disabled",
-            "custom"
-          ]
-        }
-      ],
-      "atividade": [
-        "Ler a devolutiva e escolher os critérios a retomar com o professor.",
-        "Abrir a base de recuperação e investigar os defeitos de rótulo, name, coleta e campo condicional.",
-        "Corrigir uma hipótese por vez e repetir os testes.",
-        "Entregar a versão corrigida com o registro do progresso e explicar uma correção sem ler a solução."
-      ],
-      "checklist": [
-        "Implementei os requisitos da atividade desta aula.",
-        "Testei os casos da tabela e registrei o resultado observado.",
-        "Consigo explicar uma decisão e uma correção.",
-        "Guardei o ZIP e o TXT com nome, turma e aula."
-      ],
-      "agenda": [
-        {
-          "acao": "Devolutiva dos critérios com evidências."
-        },
-        {
-          "acao": "Investigação dos defeitos do projeto de recuperação."
-        },
-        {
-          "acao": "Correções orientadas e nova tentativa."
-        },
-        {
-          "acao": "Repetição dos testes e explicação individual."
-        },
-        {
-          "acao": "Registro do progresso e fechamento."
-        }
-      ],
-      "avaliacao": "Observar o resultado, os testes e uma explicação individual. O uso de uma base pronta não comprova que o aluno consegue explicar o código.",
-      "curiosidade": "Repetir o teste depois de corrigir ajuda a verificar se o problema foi resolvido e se outra parte continua funcionando.",
-      "refs": [
-        "labels",
-        "mensagens",
-        "formdata",
-        "disabled",
-        "custom",
-        "vscode",
-        "liveserver"
-      ],
-      "extensao": "Explique uma alternativa de implementação e compare seu comportamento com o requisito. Conclua primeiro os casos essenciais.",
-      "apoio": "Separar os defeitos por categoria. Oferecer uma pista localizada e registrar o apoio, reduzindo-o na nova demonstração. Use a imagem para conferir o controle e a sequência do quadro para localizar cada alteração. Não avance para a etapa seguinte antes de salvar e observar a atual.",
-      "mapa": [
-        [
-          "Etapa",
-          "Evidência"
-        ],
-        [
-          "Devolutiva",
-          "Critério, resultado observado e ponto a corrigir."
-        ],
-        [
-          "Correção",
-          "Hipótese, alteração e novo teste."
-        ],
-        [
-          "Recuperação",
-          "Tarefa equivalente do critério pendente."
-        ],
-        [
-          "Fechamento",
-          "Explicação individual e versão corrigida."
+      "numero": "08",
+      "eixo": "Encerramento",
+      "titulo": "Finalização do período",
+      "subtitulo": "Encontro somente para finalizar o período, sem conteúdo novo.",
+      "encerramento": {
+        "itens": [
+          "Encontro somente para finalizar o período: não há conteúdo nem atividade nova.",
+          "Conclua e entregue o que estiver pendente, conforme a orientação do professor.",
+          "Não há aula em 11/12."
         ]
-      ],
-      "testes": [
-        [
-          "Caso",
-          "Resultado esperado após a correção"
-        ],
-        [
-          "Clicar no rótulo de contato",
-          "O foco chega ao contato."
-        ],
-        [
-          "Preencher contato e gerar resumo",
-          "O valor informado aparece no resumo."
-        ],
-        [
-          "Escolher Outra oficina",
-          "Tema fica habilitado e obrigatório."
-        ],
-        [
-          "Sair de Outra oficina",
-          "Tema fica oculto e fora da coleta."
-        ],
-        [
-          "Corrigir um valor inválido",
-          "A próxima tentativa pode ocorrer."
-        ],
-        [
-          "Repetir o caso da avaliação",
-          "A evidência do critério pendente fica registrada."
-        ]
-      ],
-      "erros": [
-        "Trocar vários trechos ao mesmo tempo dificulta identificar a causa.",
-        "Uma mensagem de sucesso sozinha não comprova o conteúdo do resumo.",
-        "Recuperação deve produzir nova evidência do critério, conforme as regras da turma."
-      ],
-      "saida": "Qual era a causa do erro, como você a corrigiu e qual teste confirmou a mudança?",
-      "slidePDF": "materiais/Slides-Aula-09.pdf",
-      "aulaPDF": "materiais/Aula-09-Formularios.pdf",
-      "projetoZIP": "materiais/Aula-09-Projeto.zip",
-      "modelo": null,
-      "slides": [
-        {
-          "titulo": "Corrigir, recuperar e concluir",
-          "texto": [
-            "Devolutiva, depuração e nova evidência de aprendizagem",
-            "Use a nova base da atividade e demonstre o que aprendeu."
-          ],
-          "tipo": "capa",
-          "numero": 1,
-          "aula": "09",
-          "data": "18/12"
-        },
-        {
-          "titulo": "O que vamos construir",
-          "texto": [
-            "Devolutiva, depuração e nova evidência de aprendizagem",
-            "Relacione o resultado visível às alterações desta aula."
-          ],
-          "tipo": "texto",
-          "numero": 2,
-          "aula": "09",
-          "data": "18/12",
-          "figura": "materiais/Figura-09-investigacao.png"
-        },
-        {
-          "titulo": "Mapa da aula",
-          "texto": [
-            "Siga esta ordem; reteste a cada alteração."
-          ],
-          "tipo": "mapa",
-          "numero": 3,
-          "aula": "09",
-          "data": "18/12",
-          "mapa": [
-            [
-              "1 · Investigar antes de alterar",
-              "Cada correção tem um teste de regressão; aparência sozinha não comprova funcionamento."
-            ],
-            [
-              "2 · Corrigir e demonstrar",
-              "Entregue ZIP e TXT com a correção explicada; combine a evidência com a devolutiva individual."
-            ]
-          ]
-        },
-        {
-          "titulo": "Da devolutiva ao plano de correção",
-          "texto": [
-            "Leia a devolutiva e identifique os requisitos que ainda precisam de evidência.",
-            "Na base de recuperação há defeitos intencionais. Reproduza, corrija e repita o teste."
-          ],
-          "tipo": "texto",
-          "refs": [
-            "labels",
-            "mensagens"
-          ],
-          "numero": 4,
-          "aula": "09",
-          "data": "18/12"
-        },
-        {
-          "titulo": "Exemplo: Investigação de rótulos e coleta",
-          "texto": [
-            "Ajuste o trecho no local indicado. Salve e confira o comportamento antes de avançar."
-          ],
-          "tipo": "codigo",
-          "codigo": "const dados = new FormData(form);\nconst contato = dados.get('contato');\nconst sintomas = dados.getAll('sintomas');\n// getAll preserva várias opções com o mesmo name.",
-          "refs": [
-            "labels",
-            "formdata"
-          ],
-          "numero": 5,
-          "aula": "09",
-          "data": "18/12",
-          "onde": "Abra a base de recuperação de 18/12 em uma pasta separada.",
-          "quadro": "Reproduza a falha; anote esperado e observado; localize a causa no código."
-        },
-        {
-          "titulo": "Exemplo: Estado e nova tentativa",
-          "texto": [
-            "Ajuste o trecho no local indicado. Salve e confira o comportamento antes de avançar."
-          ],
-          "tipo": "codigo",
-          "codigo": "// hidden controla a apresentação do bloco.\n// disabled retira o campo da validação e do FormData.\n// required pede um valor quando o campo está ativo.",
-          "refs": [
-            "disabled",
-            "custom"
-          ],
-          "numero": 6,
-          "aula": "09",
-          "data": "18/12",
-          "onde": "Ajuste os arquivos da recuperação e reteste os requisitos pendentes da avaliação.",
-          "quadro": "Mostre a relação entre label e id, a coleta por name e o estado do campo condicional."
-        },
-        {
-          "titulo": "Atividade no VS Code",
-          "texto": [
-            "Agora altere sua versão seguindo as etapas da aula.",
-            "Use a base específica e cumpra os requisitos da ficha."
-          ],
-          "tipo": "texto",
-          "numero": 7,
-          "aula": "09",
-          "data": "18/12"
-        },
-        {
-          "titulo": "Conferência dos testes",
-          "texto": [],
-          "tipo": "tabela",
-          "tabela": [
-            [
-              "Caso",
-              "Resultado esperado após a correção"
-            ],
-            [
-              "Clicar no rótulo de contato",
-              "O foco chega ao contato."
-            ],
-            [
-              "Preencher contato e gerar resumo",
-              "O valor informado aparece no resumo."
-            ],
-            [
-              "Escolher Outra oficina",
-              "Tema fica habilitado e obrigatório."
-            ],
-            [
-              "Sair de Outra oficina",
-              "Tema fica oculto e fora da coleta."
-            ],
-            [
-              "Corrigir um valor inválido",
-              "A próxima tentativa pode ocorrer."
-            ]
-          ],
-          "numero": 8,
-          "aula": "09",
-          "data": "18/12"
-        },
-        {
-          "titulo": "Conferência dos testes (continuação)",
-          "texto": [],
-          "tipo": "tabela",
-          "tabela": [
-            [
-              "Caso",
-              "Resultado esperado após a correção"
-            ],
-            [
-              "Repetir o caso da avaliação",
-              "A evidência do critério pendente fica registrada."
-            ]
-          ],
-          "numero": 9,
-          "aula": "09",
-          "data": "18/12"
-        },
-        {
-          "titulo": "Registro e entrega",
-          "texto": [
-            "Salve index.html, style.css e script.js. Compacte a pasta em ZIP.",
-            "Abra o registro de testes da aula, informe nome e turma e baixe o TXT.",
-            "Entregue ZIP e TXT ao professor na aula. Os downloads não são enviados automaticamente."
-          ],
-          "tipo": "texto",
-          "numero": 10,
-          "aula": "09",
-          "data": "18/12"
-        },
-        {
-          "titulo": "Uma explicação para fechar",
-          "texto": [
-            "Qual era a causa do erro, como você a corrigiu e qual teste confirmou a mudança?",
-            "Guarde o código e o registro como evidências do que você aprendeu neste período."
-          ],
-          "tipo": "texto",
-          "numero": 11,
-          "aula": "09",
-          "data": "18/12"
-        }
-      ],
-      "passos": [
-        {
-          "titulo": "1 · Investigar antes de alterar",
-          "onde": "Abra a base de recuperação de 18/12 em uma pasta separada.",
-          "quadro": "Reproduza a falha; anote esperado e observado; localize a causa no código.",
-          "resultado": "Cada correção tem um teste de regressão; aparência sozinha não comprova funcionamento.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "",
-          "figura": "materiais/Figura-09-investigacao.png",
-          "exibirFigura": true
-        },
-        {
-          "titulo": "2 · Corrigir e demonstrar",
-          "onde": "Ajuste os arquivos da recuperação e reteste os requisitos pendentes da avaliação.",
-          "quadro": "Mostre a relação entre label e id, a coleta por name e o estado do campo condicional.",
-          "resultado": "Entregue ZIP e TXT com a correção explicada; combine a evidência com a devolutiva individual.",
-          "teste": "Execute o caso correspondente na ficha de testes e registre o observado.",
-          "codigo": "",
-          "figura": "materiais/Figura-09-investigacao.png",
-          "exibirFigura": false
-        }
-      ]
+      }
     }
   ],
   "atualizado": "05/11/2026 · oficina de 06/11: HTML digitado, 22 tipos de input e resumo local",

@@ -15,7 +15,7 @@ Professor Fabrício Rodrigues
 8. Compacte sua pasta com os três arquivos em ZIP. Entregue ZIP e TXT ao professor
    durante a aula. Não há envio automático nem salvamento das respostas.
 9. A ficha diagnostico.html e as duas bases de 16/10 pertencem à aula de abertura.
-10. Avaliação em 11/12. Devolutiva e recuperação em 18/12. Sem aula em 20/11.
+10. Trabalho de pesquisa em 04/12. Sem aula em 20/11 e 11/12. Finalização em 18/12.
 
 VS Code e Live Server devem estar instalados previamente para usar sem internet.
 Os projetos não usam npm nem servidor de recebimento. Use dados fictícios.
